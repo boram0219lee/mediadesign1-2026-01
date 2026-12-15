@@ -36,10 +36,10 @@ aside{background:#111}
  footer nav{gap:1vw}
  footer button:hover{color:white}
  #viewer{width:100vw;height:100dvh;max-width:none;max-height:none;padding:0 2vw;border:0}
- #viewer[open]{display:grid;grid-template-rows:7dvh minmax(0,1fr) 7dvh}
+ #viewer[open]{display:grid;grid-template-rows:7dvh minmax(0,1fr) max(78px,9dvh)}
  #viewer .row{margin:0;font-size:clamp(14px,1.65dvh,24px)}
- #viewer .split{margin:0;padding:1dvh 0;grid-template-columns:minmax(0,1fr) 19vw;gap:1.6vw}
- .split>div{display:grid;grid-template-rows:minmax(0,1fr) 6dvh;min-height:0}
+ #viewer .split{margin:0;padding:1dvh 0 0;grid-template-columns:minmax(0,1fr) 19vw;gap:1.6vw}
+ .split>div{display:grid;grid-template-rows:minmax(0,1fr);min-height:0}
  #stage{height:100%}
  article{max-height:none;min-height:0;font-size:clamp(14px,1.55dvh,22px);padding-top:1.5dvh}
  h2{font-size:clamp(21px,2vw,40px)}
@@ -51,7 +51,7 @@ aside{background:#111}
 
 #video:not([hidden]){display:inline-grid;place-items:center;width:44px;height:44px;padding:0}
 #video:hover,#video:focus-visible{color:black;background:white}
-#stage+.row{justify-content:flex-start;gap:20px}
+.tools{justify-content:flex-start;gap:20px}
 #launch{margin-left:auto}
 article p{line-height:1.58;word-break:normal}
 article h3{margin:clamp(32px,3.2dvh,48px) 0 .4em;font-weight:650}
@@ -61,18 +61,20 @@ article summary::-webkit-details-marker{display:none}
 article summary:after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 1px 1px 0;transform:rotate(45deg);margin-right:6px}
 article details[open] summary:after{transform:rotate(225deg)}
 article summary:hover{color:white}
-@media(min-width:851px){#viewer .split{grid-template-columns:minmax(0,1fr) 23vw}article{scrollbar-width:thin;scrollbar-color:#666 #111}#source{font-size:.9em;color:#bbb}}
+@media(min-width:851px){#viewer{--info-width:23vw;--info-gap:2.4vw}
+ #viewer .split{grid-template-columns:minmax(0,1fr) var(--info-width);column-gap:var(--info-gap)}
+ #viewer .row.pager{width:calc(100% - var(--info-width) - var(--info-gap));justify-self:start}article{scrollbar-width:thin;scrollbar-color:#666 #111}#source{font-size:.9em;color:#bbb}}
 #title,.tile b{word-break:keep-all}
 .english{display:block;font-size:.59em;font-weight:450;line-height:1.24;letter-spacing:-.015em;color:#ccc;margin-top:.36em}
 .tile .english{font-size:.75em;margin-top:.25em;color:#eee}
 .tile:has(.english)>span{padding:5%}
 
 .brand{font-weight:700;letter-spacing:-.05em;font-size:1.24em}
-#viewer #stage+.row{gap:2px;flex-wrap:nowrap}
-#stage+.row svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round;display:block}
+#viewer .tools{gap:2px;flex-wrap:nowrap}
+.tools svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round;display:block}
 #viewer #launch,#viewer #full,#viewer #video{color:#ddd;margin:0;padding:10px;width:44px;height:44px}
 #viewer #video,#viewer #back{margin-left:auto}
-#viewer #stage+.row :is(a,button):hover{background:#222;color:white}
+#viewer .tools :is(a,button):hover{background:#222;color:white}
 #viewer [hidden]{display:none!important}
 .adj{display:flex;align-items:baseline;gap:.55em;text-align:left}
 .adj:last-child{text-align:right}
@@ -108,22 +110,160 @@ article summary:hover{color:white}
  .reveal.lit span{opacity:1;transition-duration:.1s}
 }
 @media(prefers-reduced-motion:reduce){.reveal span,.reveal.lit span{transition:none}}
+header .meta{display:flex;align-items:baseline;gap:1em;font-weight:400;color:#aaa;letter-spacing:-.02em}
+.meta strong{font-weight:500;color:#e0e0e0}
+main footer{display:grid;grid-template-columns:1fr auto 1fr;color:#aaa;letter-spacing:-.015em}
+main footer>span:last-child{text-align:right}
+@media(max-width:850px){main footer{grid-template-columns:1fr auto}main footer>span:nth-child(2){grid-area:2/1/3/3}}
+#halo{width:20px;height:20px;position:fixed;top:0;left:0;pointer-events:none;z-index:20;display:none;mix-blend-mode:difference}
+#halo:before{content:"";display:block;position:absolute;left:0;top:0;width:20px;height:20px;border:2px solid white;box-sizing:border-box;border-radius:50%;transition:transform .15s}
+#halo.hit:before{transform:scale(1.36)}
+#halo.down:before{transform:scale(.72);background:white}
+#halo.label.hit:after{content:"보기";position:absolute;left:29px;top:-3px;background:white;color:black;border-radius:20px;font:600 13px/26px Arial,sans-serif;padding:0 10px;white-space:nowrap}
+#halo.flip:after{left:auto!important;right:29px}
+body.tracking main,body.tracking main *{cursor:none!important}
+body.tracking #halo{display:block}
+header .meta{font-size:12px;line-height:1.25;color:#999}
+header .meta strong{color:#bbb}
+main header h1{margin:7px 0 3px}
+header .subtitle{display:block;padding-bottom:5px;font-size:16px;line-height:1.25;letter-spacing:-.035em;color:#ddd}
+@media(min-width:851px){
+main header{--unit:min(1dvh,.5625vw);--course:calc(2.65 * var(--unit))}
+header .meta{font-size:calc(1.48 * var(--unit));height:var(--course)}
+main header h1{font-size:calc(6.1 * var(--unit));line-height:1;margin:0 0 calc(.24 * var(--unit))}
+header .subtitle{padding:0;font-size:calc(1.94 * var(--unit));line-height:1.09;position:relative;bottom:calc(.23 * var(--unit))}
+main header p{align-self:start;padding-top:0;margin-top:var(--course)}
+}
+#viewer,#viewer .split,#viewer #credits{border:0}
+#viewer>.row:first-child{display:grid;grid-template-columns:1fr auto 1fr auto;align-items:center}
+.brand{justify-self:start}
+#counter{font-size:.85em;font-variant-numeric:tabular-nums;color:#bbb}
+#viewer>.row:first-child{position:relative;display:flex}
+#counter{position:absolute;left:50%;transform:translateX(-50%)}
+
+
+
+#viewer button[aria-label="닫기"]{font:300 32px Arial;width:36px}
+#viewer button:hover{text-decoration:none}
+#viewer article p{word-break:keep-all;overflow-wrap:anywhere}
+#viewer .tools{display:flex;align-items:center;flex-wrap:wrap;margin:1.4em 0 0 -10px}
+#viewer .tools :is(#video,#back){margin-left:0}
+#viewer .tools :is(a,button){border-radius:50%}
+#viewer .tools #back{padding:8px;font-size:.85em;border-radius:6px}
+#credits summary{height:44px;gap:12px;justify-content:flex-start;cursor:pointer;font-size:.92em}
+#credits summary:after,#credits[open] summary:after{content:"+";font:20px Arial;transform:none;border:none;width:auto;height:auto}
+#credits[open] summary:after{content:"−"}
+#source{position:static;box-shadow:none;background:none;max-height:none;padding:0 0 12px;color:#aaa}
+#viewer .pager{display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
+.adj{align-items:center;gap:14px;min-height:44px}
+.adj small{margin:0 0 2px;color:#aaa;font-size:.72em}
+
+.adj svg{width:32px;stroke:currentColor;stroke-width:1.4;fill:none;transition:translate .2s}
+.adj:last-child svg{transform:rotate(180deg)}
+.adj:hover svg{translate:-5px}
+.adj:last-child:hover svg{translate:5px}
+.gridHome{width:44px;height:44px;display:grid;place-items:center}
+.gridHome svg{width:22px;fill:currentColor}
+@media(max-width:850px){#viewer{padding:12px}#viewer .pager{margin-top:14px;padding:12px 0 18px}.adj{gap:6px}.adj svg{width:21px}#counter{display:none}#viewer article{padding-top:18px}}
+@media(prefers-reduced-motion:reduce){.adj svg{transition:none}}
+#source{position:static;max-height:36dvh;overflow:auto;padding:16px;background:#171717;color:#ccc}#credits[open] summary{position:absolute;bottom:0;width:100%}#viewer #credits[open]{padding-bottom:44px}
+
+#viewer #heading .tools{margin:-5px 0 0;flex-wrap:nowrap}
+#viewer .tools :is(#back,#launch,#video,#full){width:38px;height:38px;padding:9px;display:grid;place-items:center}
+#viewer .tools svg{width:20px;height:20px}
+.split>div:first-child{position:relative}
+#viewer .split>div>.tools{position:absolute;top:14px;right:14px;background:#101010e8;border-radius:24px;padding:3px;margin:0;transition:opacity .16s}
+@media(hover:hover) and (pointer:fine){
+#viewer .split>div:not(:hover)>.tools:not(:focus-within){opacity:0;pointer-events:none}
+}
+@media(max-width:850px){#viewer #copy{padding-right:0}}
+main header{--course:0px}main footer>span:is(:first-child,:last-child){display:flex;gap:6px 1.25em;flex-wrap:wrap;align-items:baseline}main footer>span:last-child{justify-content:end}main footer span{font-weight:400;color:inherit;line-height:1.5}
+@media(max-width:600px){main footer{display:flex;flex-direction:column;align-items:start;gap:8px}main footer>span:last-child{justify-content:start;text-align:left}}
+
+
+
+
+.centerNav{display:flex;align-items:center;gap:9px}
+.centerNav #counter{position:static;transform:none;font-size:.9em;letter-spacing:.035em}
+#viewer .pager .adj:last-child{justify-self:end}
+#viewer #title{font-size:clamp(23px,1.63vw,41px);font-weight:680;line-height:1.14;letter-spacing:-.032em;text-wrap:pretty}
+#viewer .english{font-size:.62em;font-weight:400;letter-spacing:-.01em;color:#ccc}
+#by{margin:.36em 0 0;color:#bbb;font-size:1.04em}
+#viewer article h3{font-size:1em;color:#fafafa;letter-spacing:-.02em;margin:0 0 .55em;line-height:1.4}
+#copy>div:not(#heading,.tools){margin-top:clamp(26px,3.5dvh,52px)}
+#copy #guide,#copy #desc{line-height:1.76;color:#c3c3c3;letter-spacing:-.016em;text-wrap:pretty}
+#viewer #sound{color:#eee;line-height:1.6}
+#viewer .tools{margin:1.35em 0 0 -7px;gap:2px 6px}
+#viewer .tools :is(#back,#launch,#video,#full){width:auto;min-width:40px;height:42px;padding:0 7px;font-size:clamp(12px,.85em,18px);display:inline-flex;gap:7px;border-radius:6px;color:#ddd;white-space:nowrap}
+#viewer .tools svg{width:23px;height:23px;stroke-width:1.45}
+#viewer .tools :is(a,button):hover{color:white;text-decoration:none;background:#252525}
+#viewer:not(.icons) .tools :is(a,button):after{content:attr(aria-label)}
+#viewer:not(.icons) .tools #video:after{content:"실행 영상"}
+#viewer:not(.icons) .tools #back:after{content:"프로토타입"}
+@media(min-width:851px){
+ #viewer article{padding-top:0;font-size:clamp(14px,min(1.58dvh,1.04vw),22px)}
+ #viewer #copy{padding-right:6px}
+ #heading{margin-top:-.045em}
+}
+@media(max-width:850px){#viewer>.row:first-child{flex-wrap:wrap}}
+#viewer #copy #instructions{margin-top:clamp(38px,4.8dvh,72px)}
+#viewer .topIdentity{display:flex;gap:1.4em;align-items:baseline}
+#viewer .topIdentity #counter{position:static;transform:none;color:#999;font-size:.8em}
+#viewer .gridHome{display:flex;width:auto;align-items:center;gap:.6em;padding:0 .5em;color:#ddd;font-size:.92em}
+#viewer .gridHome:after{content:"작품 목록";white-space:nowrap}
+#viewer .gridHome svg{width:1.15em}
+#viewer .gridHome:hover{color:#ddd}
+@media(min-width:851px){
+
+
+
+
+
+
+
+
+
+}
+@media(max-width:600px){#viewer .gridHome:after{content:"목록"}}
+.reveal{position:relative}.reveal canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#viewer .pager .adj :is(#prev,#next){display:block;font-size:max(13px,.87em);font-weight:700;line-height:1.3;letter-spacing:-.025em}
+#viewer .pager .adj small{margin-bottom:3px}
+@media(min-width:851px){
+ #viewer #copy{flex:1 1 0;overflow:auto;padding-bottom:0}
+ #viewer article:has(#credits[open]) #copy{margin-bottom:var(--source-space,0px)}
+ #viewer .dock{position:relative;flex:none;margin-top:clamp(24px,3dvh,44px)}
+ #viewer .dock .tools{margin-top:0;column-gap:clamp(14px,1vw,22px)}
+ #viewer .dock #credits{position:static;margin-top:clamp(5px,.6dvh,8px);padding-bottom:0}
+ #viewer .dock #credits summary{position:static}
+ #viewer .dock #source{position:absolute;bottom:calc(100% + 8px);left:0;width:100%;margin:0;max-height:36dvh;overflow:auto;overscroll-behavior:contain}
+}
+#viewer #credits{border-top:1px solid #303030;padding-top:2px}
+
+#viewer #credits summary{gap:8px;color:#999}
+#viewer #credits summary:is(:hover,:focus-visible){color:white}
+#credits summary svg{display:block;flex:none;width:1.18em;height:1.18em}
+#viewer .tools :is(#launch,#full,#video,#back){color:#ddd;font-weight:550;letter-spacing:-.012em;font-family:Pretendard,"Apple SD Gothic Neo",sans-serif;transition:color .18s,background .18s}
+#viewer .tools :is(#launch,#full,#video,#back):is(:hover,:focus-visible){color:#a9ccff;background:transparent}
+#viewer #credits summary::after{margin-left:auto;margin-right:0}
+#viewer .adj:is(:hover,:focus-visible) :is(#prev,#next),#viewer .gridHome:is(:hover,:focus-visible)::after{color:#a9ccff}
+@media(prefers-reduced-motion:no-preference){#prev,#next,.gridHome::after{transition:color .18s ease}}
 </style>
-<main><header><div><h1>Hidden Layer</h1><span>다르게 보기</span></div><p>《Hidden Layer》는 한 장의 정적인 이미지를 새롭게 경험하는 방식을 탐구한다. 학생들은 이미지에서 발견한 의미와 감각을 전달하기 위해 관람자의 행동에 따라 화면이 달라지도록 설계했다. 관람자는 직접 이미지를 탐색하며 이전에는 보이지 않던 또 다른 층을 마주한다.</p></header>
+<main><header><div><h1>Hidden Layer</h1><span class="subtitle">다르게 보기</span></div><p>《Hidden Layer》는 한 장의 정적인 이미지를 새롭게 경험하는 방식을 탐구한다. 학생들은 이미지에서 발견한 의미와 감각을 전달하기 위해 관람자의 행동에 따라 화면이 달라지도록 설계했다. 관람자는 직접 이미지를 탐색하며 이전에는 보이지 않던 또 다른 층을 마주한다.</p></header>
 <section id="gallery" aria-label="학생 작품"></section>
-<footer><div class="course">Media Design I, Fall 2026　<span id="total"></span></div><div class="course">국민대학교 시각디자인학과　지도교수 이보람</div>
-</footer></main>
-<dialog id="viewer" aria-labelledby="title"><div class="row"><button class="brand" onclick="viewer.close()" aria-label="Hidden Layer 목록으로">Hidden Layer</button><small id="counter"></small><button aria-label="닫기" onclick="viewer.close()">닫기 ×</button></div>
-<div class="split"><div><div id="stage"></div><div class="row"><button id="full" aria-label="전체 화면" title="전체 화면"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
+<footer><span><span>2026년 2학기</span><span>미디어디자인Ⅰ</span><span>01분반</span></span><span lang="en">© 2026 The respective authors. All rights reserved.</span><span><span>국민대학교 시각디자인학과</span><span>지도교수 이보람</span></span></footer></main><div aria-hidden="true" id="halo"></div>
+<dialog id="viewer" aria-labelledby="title"><div class="row"><div class="topIdentity"><button class="brand" onclick="viewer.close()" aria-label="Hidden Layer 목록으로">Hidden Layer</button><small id="counter"></small></div><button aria-label="닫기" onclick="viewer.close()">×</button></div>
+<div class="split"><div><div id="stage"></div></div>
+<article><div id="copy"><div id="heading"><div><h2 id="title"></h2><div id="by"></div></div></div><div id="description"><h3>작품 설명</h3><p id="desc"></p></div><div id="instructions"><h3>관람 방법</h3><p id="guide"></p><p id="sound" hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16v-4a9 9 0 0 1 18 0v4"/><rect x="3" y="12" width="5" height="9" rx="2"/><rect x="16" y="12" width="5" height="9" rx="2"/></svg><span id="soundNote"></span></p></div></div><div class="dock"><div class="tools"><button id="full" aria-label="전체 화면" title="전체 화면"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
 <a id="launch" target="_blank" rel="noopener noreferrer" aria-label="새 탭에서 열기" title="새 탭에서 열기"><svg viewBox="0 0 24 24"><path d="M10 4H4v16h16v-6M12 12l9-9m-8 0h8v8"/></svg></a>
 <button id="video" hidden title="실행 영상 보기" aria-label="실행 영상 보기"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M10 9l5 3-5 3Z" fill="currentColor"/></svg></button>
-<button id="back" hidden>↩ 프로토타입으로 돌아가기</button></div></div>
-<article><div id="copy"><h2 id="title"></h2><div id="by"></div><h3>작품 설명</h3><p id="desc"></p><h3>관람 방법</h3><p id="guide"></p><p id="sound" hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16v-4a9 9 0 0 1 18 0v4"/><rect x="3" y="12" width="5" height="9" rx="2"/><rect x="16" y="12" width="5" height="9" rx="2"/></svg><span id="soundNote"></span></p></div><details id="credits"><summary>이미지 및 음원 출처</summary><p id="source" tabindex="0"></p></details></article></div>
-<div class="row"><button class="adj" onclick="show(i-1)">←<span>이전 작품<small id="prev"></small></span></button><button onclick="viewer.close()">목록으로</button><button class="adj" onclick="show(i+1)"><span>다음 작품<small id="next"></small></span>→</button></div></dialog>
+<button id="back" hidden title="프로토타입으로 돌아가기" aria-label="프로토타입으로 돌아가기"><svg viewBox="0 0 24 24"><path d="M9 4L3 10l6 6M3 10h11q7 0 7 9"/></svg></button></div><details id="credits"><summary><svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="10" cy="10" r="8.5"/><path d="M10 9v6M10 5.5v1.8"/></svg>이미지 및 음원 출처</summary><p id="source" tabindex="0"></p></details></div></article></div>
+<div class="row pager"><button class="adj" onclick="show(i-1)"><svg viewBox="0 0 36 20"><path d="M35 10H2l8-8M2 10l8 8"/></svg><span><small>이전 작품</small><span id="prev"></span></span></button>
+<div class="centerNav"><button class="gridHome" aria-label="작품 목록으로" title="목록으로" onclick="viewer.close()"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="5" height="5"/><rect x="9.5" y="2" width="5" height="5"/><rect x="17" y="2" width="5" height="5"/><rect x="2" y="9.5" width="5" height="5"/><rect x="9.5" y="9.5" width="5" height="5"/><rect x="17" y="9.5" width="5" height="5"/><rect x="2" y="17" width="5" height="5"/><rect x="9.5" y="17" width="5" height="5"/><rect x="17" y="17" width="5" height="5"/></svg></button></div>
+<button class="adj" onclick="show(i+1)"><span><small>다음 작품</small><span id="next"></span></span><svg viewBox="0 0 36 20"><path d="M35 10H2l8-8M2 10l8 8"/></svg></button></div></dialog>
 <script src="works.js?v=28"></script><script>
 const el=id=>document.getElementById(id),gallery=el('gallery'),viewer=el('viewer'),n=works.length
 let i=0
-el('total').textContent=n+' Works'
+
 function renderTitle(target,w){
  target.textContent=w.title
  if(w.english){
@@ -136,26 +276,98 @@ function renderTitle(target,w){
 }
 works.forEach((w,k)=>{let btn=document.createElement('button');btn.className='tile';btn.innerHTML='<img alt=""><span><b></b><small></small></span>';btn.firstChild.src=w.image+'?v=26';renderTitle(btn.querySelector('b'),w);btn.querySelector('small').textContent=w.author;btn.onclick=()=>show(k);gallery.append(btn)})
 
-for(const [position,word] of [[9,'Hidden'],[19,'Layer']]){
- const box=document.createElement('div')
- box.className='reveal'
- box.setAttribute('aria-hidden','true')
- const type=document.createElement('span')
- type.textContent=word
- box.append(type)
- gallery.insertBefore(box,gallery.children[position-1])
- function illuminate(e){
+const reduced=matchMedia('(prefers-reduced-motion:reduce)')
+let run=0,last=0,active=-1
+const cells=[9,19].map((pos,j)=>{
+ const box=document.createElement('div'),c=document.createElement('canvas')
+ box.className='reveal';box.setAttribute('aria-hidden','true');box.append(c)
+ gallery.insertBefore(box,gallery.children[pos-1])
+ const cell={box,c,g:c.getContext('2d'),word:j?'Layer':'Hidden',x:.5,y:.5,u:.5,v:.5,light:0,echo:0,trail:[]}
+ box.onpointerenter=box.onpointermove=e=>{
   const r=box.getBoundingClientRect()
-  box.style.setProperty('--x',(e.clientX-r.left)+'px')
-  box.style.setProperty('--y',(e.clientY-r.top)+'px')
-  box.classList.add('lit')
+  point(j,(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height)
  }
- function clearLight(){box.classList.remove('lit')}
- box.onpointerenter=box.onpointermove=illuminate
- box.onpointerleave=box.onpointercancel=clearLight
- window.addEventListener('blur',clearLight)
+ box.onpointerleave=box.onpointercancel=()=>{if(active===j)active=-1;wake()}
+ return cell
+})
+function point(j,x,y){
+ const a=cells[j];a.u=x;a.v=y
+ if(active!==j){a.x=x;a.y=y}
+ active=j;wake()
 }
+function wake(){if(!run)run=requestAnimationFrame(draw)}
+function endReveal(){active=-1;wake()}
+window.addEventListener('blur',endReveal)
+window.addEventListener('resize',endReveal)
+function draw(t){
+ const dt=Math.min(65,t-last||16);last=t
+ if(viewer.open)active=-1
+ let more=false
+ cells.forEach((a,j)=>{
+  const {box,c,g,word}=a,w=box.clientWidth,h=box.clientHeight
+  if(!w)return
+  const d=Math.min(2,devicePixelRatio||1)
+  if(c.width!==Math.round(w*d)||c.height!==Math.round(h*d)){c.width=Math.round(w*d);c.height=Math.round(h*d)}
+  g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,w,h)
+  const on=active===j,remote=active>=0&&!on
+  const ease=ms=>reduced.matches?1:1-Math.exp(-dt/ms)
+  a.light+=(Number(on)-a.light)*ease(on?85:190)
+  a.echo+=(Number(remote)-a.echo)*ease(remote?230:300)
+  const sx=a.u-a.x,sy=a.v-a.y
+  a.x+=sx*ease(48);a.y+=sy*ease(48)
+  const x=w*a.x,y=h*a.y
+  if(on&&!reduced.matches){
+   const b=a.trail.at(-1)
+   if(!b||t-b.t>28)a.trail.push({x,y,t})
+  }
+  a.trail=a.trail.filter(b=>t-b.t<620)
+  if(a.light<.003&&a.echo<.003&&!a.trail.length&&!on&&!remote)return
+  more=true
+  g.font='700 '+w*.266+'px Pretendard,Arial,sans-serif';g.textAlign='center';g.textBaseline='middle'
+  if('letterSpacing' in g)g.letterSpacing=-w*.012+'px'
+  function type(alpha,dx=0,dy=0,blur=0){
+   g.save();g.globalAlpha=alpha;g.fillStyle='#fafafa'
+   if(blur)g.filter='blur('+blur*d+'px)'
+   g.fillText(word,w*.5+dx,h*.515+dy,w*.93);g.restore()
+  }
+  function spot(cx,cy,r,opacity){
+   const grad=g.createRadialGradient(cx,cy,0,cx,cy,r)
+   grad.addColorStop(0,'rgba(255,255,255,'+opacity+')');grad.addColorStop(.44,'rgba(255,255,255,'+opacity*.91+')');grad.addColorStop(1,'transparent')
+   g.fillStyle=grad;g.fillRect(0,0,w,h)
+  }
+  if(reduced.matches)type(on?1:remote?.10:0)
+  else{
+   for(const b of a.trail){
+    const f=1-(t-b.t)/620
+    spot(b.x,b.y,w*(.16+.12*f),.17*f*f)
+   }
+   spot(x,y,w*.46,.55*a.light)
+   g.globalCompositeOperation='source-in'
+   type(.85,0,0,w*.014)
+   g.globalCompositeOperation='source-over'
+   type(.17*a.light,0,0,w*.02)
+   const focus=g.createRadialGradient(x,y,w*.085,x,y,w*.31)
+   focus.addColorStop(0,'white');focus.addColorStop(.46,'#ffffffcb');focus.addColorStop(1,'#ffffff00')
+   g.save();g.globalAlpha=a.light;g.fillStyle=focus
+   g.fillText(word,w*.5,h*.515,w*.93);g.restore()
+   if(a.echo>.003)type(.10*a.echo,0,0,w*.004)
+  }
+ })
+ run=more?requestAnimationFrame(draw):0
+}
+const inkMeasure=document.createElement('canvas').getContext('2d')
+function alignHeading(){
+ if(!inkMeasure)return
+ for(const node of document.querySelectorAll('main header h1,main header .subtitle')){
+  const css=getComputedStyle(node)
+  inkMeasure.font=css.fontWeight+' '+css.fontSize+' '+css.fontFamily
+  const left=inkMeasure.measureText(node.textContent[0]).actualBoundingBoxLeft
+  if(Number.isFinite(left))node.style.translate=left+'px 0'
+ }
+}
+document.fonts.ready.then(alignHeading)
 function layout(){
+ alignHeading()
  const gap=Math.max(4,Math.round(innerWidth*.0046875))
  const tile=Math.min((innerWidth*.90-6*gap)/7,(innerHeight*.74-3*gap)/4*16/9)
  const root=document.documentElement.style
@@ -208,12 +420,55 @@ function show(k){
  soundInfo(works[(k+n)%n].sound)
  i=(k+n)%n
  const w=works[i]
- for(const [id,value] of Object.entries({by:w.author,desc:w.description,guide:w.guide,source:w.credit,counter:(i+1)+' / '+n,prev:works[(i+n-1)%n].author,next:works[(i+1)%n].author}))el(id).textContent=value
+ for(const [id,value] of Object.entries({by:w.author,desc:w.description,guide:w.guide,source:w.credit,counter:String(i+1).padStart(2,'0')+' / '+n,prev:works[(i+n-1)%n].author,next:works[(i+1)%n].author}))el(id).textContent=value
+ el('prev').closest('button').setAttribute('aria-label','이전 작품 '+el('prev').textContent)
+ el('next').closest('button').setAttribute('aria-label','다음 작품 '+el('next').textContent)
  renderTitle(el('title'),w)
+ requestAnimationFrame(alignTitle)
  play(false)
  el('credits').open=false
  if(!viewer.open)viewer.showModal()
  viewer.scrollTop=0;el('copy').scrollTop=0;el('source').scrollTop=0
 }
 viewer.onkeydown=e=>{if(e.key==='ArrowRight')show(i+1);if(e.key==='ArrowLeft')show(i-1)}
+
+const halo=el('halo'),fine=matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)')
+function hideHalo(){document.body.classList.remove('tracking');halo.classList.remove('down')}
+window.addEventListener('keydown',hideHalo)
+document.addEventListener('pointermove',e=>{
+ if(!fine.matches||e.pointerType!=='mouse'||viewer.open||!e.target.closest('main'))return hideHalo()
+ halo.style.transform='translate3d('+ (e.clientX-10)+'px,'+(e.clientY-10)+'px,0)'
+ halo.classList.toggle('hit',!!e.target.closest('.tile'))
+ halo.classList.toggle('flip',e.clientX>innerWidth-80)
+ document.body.classList.add('tracking')
+})
+window.addEventListener('blur',hideHalo)
+document.documentElement.addEventListener('pointerleave',hideHalo)
+document.addEventListener('pointerdown',()=>halo.classList.add('down'))
+document.addEventListener('pointerup',()=>halo.classList.remove('down'))
+viewer.addEventListener('close',hideHalo)
+new MutationObserver(hideHalo).observe(viewer,{attributes:true,attributeFilter:['open']})
+fine.addEventListener('change',hideHalo)
+
+
+function alignTitle(){
+ const title=el('title')
+ if(!inkMeasure||!viewer.open||innerWidth<851){el('heading').style.marginTop='';return}
+ const css=getComputedStyle(title)
+ inkMeasure.font=css.fontWeight+' '+css.fontSize+' '+css.fontFamily
+ const ascent=inkMeasure.measureText(title.textContent.split('\n')[0]).actualBoundingBoxAscent
+ const baseline=inkMeasure.measureText('Hg')
+ const top=(parseFloat(css.lineHeight)+baseline.fontBoundingBoxAscent-baseline.fontBoundingBoxDescent)/2-ascent
+ if(Number.isFinite(top))el('heading').style.marginTop=-Math.max(0,top-1)+'px'
+}
+window.addEventListener('resize',alignTitle)
+const sourcePanel=el('source')
+function fitSource(){
+ const h=el('credits').open ? sourcePanel.getBoundingClientRect().height : 0
+ el('copy').style.setProperty('--source-space',h+'px')
+}
+new ResizeObserver(fitSource).observe(sourcePanel)
+el('credits').addEventListener('toggle',fitSource)
+const startAt=Number(new URLSearchParams(location.search).get('work'))
+if(Number.isInteger(startAt)&&startAt>=1&&startAt<=n)show(startAt-1)
 </script></html>
