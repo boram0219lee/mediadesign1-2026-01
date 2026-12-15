@@ -86,7 +86,7 @@ const works=[
     "credit": "신문- www.loc.gov\n컬러신문, 책상- AI이미지 제작\n기타 이미지 및 음원- pexels.com, pixabay.com",
     "sound": "소리 있음 — 작품 이해에 소리가 필요함",
     "image": "work-08.webp",
-    "url": "https://www.figma.com/proto/pP6T5iG6npIcCRZ0Drg16A/%EB%AF%B8%EB%94%94%EC%96%B4%EB%94%94%EC%9E%90%EC%9D%B8_%EC%9D%B8%ED%84%B0%EB%A0%89%ED%8B%B0%EB%B8%8C%EB%94%94%EC%9E%90%EC%9D%B8?timeline=keyframe&node-id=383-399&viewport=391%2C224%2C0.05&t=OMP8sAG3qDbTGi6y-1&scaling=scale-down-width&content-scaling=fixed&starting-point-node-id=383%3A399&show-proto-sidebar=1&page-id=383%3A395",
+    "url": "https://www.figma.com/proto/pP6T5iG6npIcCRZ0Drg16A/%EB%AF%B8%EB%94%94%EC%96%B4%EB%94%94%EC%9E%90%EC%9D%B8_%EC%9D%B8%ED%84%B0%EB%A0%89%ED%8B%B0%EB%B8%8C%EB%94%94%EC%9E%90%EC%9D%B8?timeline=keyframe&node-id=383-399&viewport=391%2C224%2C0.05&t=OMP8sAG3qDbTGi6y-1&scaling=scale-down-width&content-scaling=fixed&starting-point-node-id=383%3A399&page-id=383%3A395",
     "video": "https://drive.google.com/drive/folders/10Ti2FhixwmZk--uwLuBR3qje-G1SITWG?usp=share_link"
   },
   {
