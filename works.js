@@ -97,7 +97,9 @@ const works=[
     "credit": "직접 촬영 이미지\n- 어린이 보호구역 표지판, 계단실 표지판(서울 성북구청 내부): 직접 촬영 및 편집\n\n외부 이미지\n횡단보도 표지판: 인터넷 이미지 (무료 사용가능)\n- 제작자: Anastasiya Badun\n- 자료명: 배경에 나무가 있는 파란색과 흰색 횡단보도 표지판\n- 출처: https://unsplash.com/ko/사진/배경에-나무가-있는-파란색과-흰색-횡단보도-표지판-gjh2KEfq79s\n\n화장실 픽토그램: 인터넷 이미지  (무료 사용가능)\n- 제작자: Aibek Skakov\n- 자료명: Restroom Direction Sign in Almaty Mall\n- 출처: https://www.pexels.com/photo/restroom-direction-sign-in-almaty-mall-29646410/\n\n유아 돌봄 시설 픽토그램: 인터넷 이미지 (무료 사용 가능)\n - 제공처: CS Cavity Sliders\n- 자료명: Shopping Mall Restrooms\n- 출처: https://www.cavitysliders.com/blog/shopping-mall-restrooms/\n\n엘리베이터 픽토그램: 인터넷 이미지 (무료 사용가능)\n- 제작자: Crystal Chan\n- 자료명: Elevator Direction Sign in Ho Chi Minh City\n- 출처: https://www.pexels.com/photo/elevator-direction-sign-in-ho-chi-minh-city-30011252/\n\n 영상 및 애니메이션\n- Seedance 및 Google Flow(Veo)를 활용하여 제작, 어도비 프리미어 프로로 후보정\n\n\n효과음\n- 클로드 AI 를 활용하여 제작",
     "sound": "소리 있음 — 소리 없이도 관람 가능",
     "image": "work-09.webp",
-    "url": "https://www.figma.com/proto/oue8EjGJhHv356cZcwppKW/%EB%AF%B8%EB%94%94%EC%96%B4%EB%94%94%EC%9E%90%EC%9D%B8--%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B82-%EC%B5%9C%EC%A2%85?node-id=365-639&p=f&viewport=-4218%2C-972%2C0.17&t=pSZ8taNz75rRx2mj-1&scaling=min-zoom&content-scaling=fixed&starting-point-node-id=365%3A639&show-proto-sidebar=1&page-id=365%3A637",
+    "url": "https://www.figma.com/proto/oue8EjGJhHv356cZcwppKW/%EA%B9%80%ED%83%9C%ED%98%95_%EC%82%B4%EC%95%84%EC%9E%88%EB%8A%94%ED%94%BD%ED%86%A0%EA%B7%B8%EB%9E%A8?page-id=365%3A637&node-id=365-665&starting-point-node-id=365%3A639&scaling=contain&content-scaling=fixed&hotspot-hints=0&t=di8ZuPXHw6DvtHpQ-1
+
+",
     "video": null
   },
   {
